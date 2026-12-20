@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Özel Sürpriz</title>
+    <style>
+        body {
+            background-color: #0d1117;
+            color: #ffffff;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        .container {
+            background-color: #161b22;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #30363d;
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.12);
+            max-width: 95%;
+            width: 380px;
+        }
+
+        h2 {
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #38bdf8;
+            background-color: #0d1117;
+            color: white;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+        }
+
+        input:focus {
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+        }
+
+        button {
+            background: linear-gradient(90deg, #ff2a5f, #ff9f1c, #2ec4b6, #3a86ff);
+            color: #ffffff;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        button:hover {
+            transform: scale(1.03);
+            opacity: 0.95;
+        }
+
+        #error-msg {
+            color: #ff4d4d;
+            margin-top: 15px;
+            font-weight: bold;
+            display: none;
+        }
+
+        #heart-wrapper {
+            display: none;
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .success-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        #heart-result {
+            white-space: pre;
+            font-size: 12px;
+            font-weight: bold;
+            line-height: 1.3;
+            direction: ltr;
+            display: inline-block;
+            text-align: left;
+        }
+
+        .rgb-char {
+            display: inline-block;
+            transition: color 0.08s linear, text-shadow 0.08s linear;
+        }
+
+        .custom-message {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="login-box">
+        <h2>Giriş için isimleri yaz</h2>
+        <input type="text" id="myName" placeholder="Adını gir">
+        <input type="text" id="lovedName" placeholder="Sevdiğin kişinin adını gir">
+        <br>
+        <button onclick="checkNames()">Giriş</button>
+        <p id="error-msg">⚠️ Doğru ismi gir!</p>
+    </div>
+
+    <div id="heart-wrapper">
+        <div class="success-title" id="success-title">✨ Doğrulama başarılı ✨</div>
+        <div id="heart-result"></div>
+        <p class="custom-message" id="custom-message">Seni gerçekten çok seviyorum ve senden başka birini bu kadar hiç sevmeyeceğim. Ama lütfen benden sıkılma; ben ilk adımı atmaktan çok fazla korkmuyorum ama sonradan anlaşmazlıklar olursa seni kaybetmek istemiyorum.</p>
+    </div>
+
+    <script>
+        let rgbTimer = null;
+
+        function checkNames() {
+            // --- Doğru isimleri ve mesajı buradan değiştir ---
+            const correctMyName = "ecrin";       // الاسم الأول (هو الذي سيُرسم به القلب)
+            const correctLovedName = "muhammed";        // الاسم الثاني
+            // ------------------------------------------------
+
+            const inputMyName = document.getElementById("myName").value.trim().toLowerCase();
+            const inputLovedName = document.getElementById("lovedName").value.trim().toLowerCase();
+            const errorMsg = document.getElementById("error-msg");
+            const loginBox = document.getElementById("login-box");
+            const heartWrapper = document.getElementById("heart-wrapper");
+
+            if (inputMyName === correctMyName.toLowerCase() && inputLovedName === correctLovedName.toLowerCase()) {
+                loginBox.style.display = "none";
+                errorMsg.style.display = "none";
+                heartWrapper.style.display = "block";
+
+                drawHeart(correctMyName);
+                startGamingRgb();
+            } else {
+                errorMsg.style.display = "block";
+            }
+        }
+
+        function drawHeart(name) {
+            const word = name + " ";
+            const container = document.getElementById("heart-result");
+            container.innerHTML = "";
+
+            for (let y = 1.4; y > -1.3; y -= 0.12) {
+                let rowMask = [];
+                for (let x = -1.5; x < 1.5; x += 0.045) {
+                    let a = x * x + y * y - 1;
+                    rowMask.push(a * a * a - x * x * y * y * y <= 0.0);
+                }
+
+                let lineChars = new Array(rowMask.length).fill(" ");
+                let i = 0;
+                while (i < rowMask.length) {
+                    if (rowMask[i]) {
+                        let start = i;
+                        while (i < rowMask.length && rowMask[i]) {
+                            i++;
+                        }
+                        let segLen = i - start;
+                        let count = Math.floor((segLen + 1) / word.length);
+
+                        if (count > 0) {
+                            let fillText = (name + " ").repeat(count).trim();
+                            let padLeft = Math.floor((segLen - fillText.length) / 2);
+                            for (let k = 0; k < fillText.length; k++) {
+                                lineChars[start + padLeft + k] = fillText[k];
+                            }
+                        } else if (segLen >= name.length) {
+                            let padLeft = Math.floor((segLen - name.length) / 2);
+                            for (let k = 0; k < name.length; k++) {
+                                lineChars[start + padLeft + k] = name[k];
+                            }
+                        }
+                    } else {
+                        i++;
+                    }
+                }
+
+                for (let col = 0; col < lineChars.length; col++) {
+                    const ch = lineChars[col];
+                    if (ch !== " ") {
+                        const span = document.createElement("span");
+                        span.className = "rgb-char";
+                        span.dataset.col = col;
+                        span.textContent = ch;
+                        container.appendChild(span);
+                    } else {
+                        container.appendChild(document.createTextNode(" "));
+                    }
+                }
+                container.appendChild(document.createTextNode("\n"));
+            }
+        }
+
+        function startGamingRgb() {
+            if (rgbTimer) clearInterval(rgbTimer);
+
+            let phase = 0;
+            const chars = document.querySelectorAll(".rgb-char");
+            const titleEl = document.getElementById("success-title");
+            const msgEl = document.getElementById("custom-message");
+
+            rgbTimer = setInterval(() => {
+                phase = (phase + 6) % 360;
+
+                if (titleEl) {
+                    titleEl.style.color = `hsl(${phase}, 100%, 65%)`;
+                    titleEl.style.textShadow = `0 0 10px hsla(${phase}, 100%, 60%, 0.5)`;
+                }
+
+                if (msgEl) {
+                    msgEl.style.color = `hsl(${(phase + 180) % 360}, 100%, 70%)`;
+                    msgEl.style.textShadow = `0 0 8px hsla(${(phase + 180) % 360}, 100%, 60%, 0.45)`;
+                }
+
+                chars.forEach((span) => {
+                    const col = Number(span.dataset.col || 0);
+                    const hue = (phase + col * 5) % 360;
+                    span.style.color = `hsl(${hue}, 100%, 62%)`;
+                    span.style.textShadow = `0 0 7px hsla(${hue}, 100%, 60%, 0.45)`;
+                });
+            }, 60);
+        }
+    </script>
+
+</body>
+</html>
