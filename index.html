@@ -4,27 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Özel Sürpriz</title>
-<script data-goatcounter="https://muhammed.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <script data-goatcounter="https://muhammed.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
     <style>
-        @media (max-width: 480px) {
-  body {
-    padding: 10px;
-    overflow-x: hidden;
-  }
+        * {
+            box-sizing: border-box;
+        }
 
-  pre, #heart, .heart {
-    font-size: 6px !important;
-    line-height: 1.2 !important;
-    white-space: pre !important;
-    text-align: center !important;
-    margin: 0 auto !important;
-  }
-}
         body {
-            background-color: #0d1117;
+            background: radial-gradient(circle at top left, #2b1055, #120c2b 45%, #090714 100%);
             color: #ffffff;
-            font-family: 'Courier New', Courier, monospace;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -32,89 +22,230 @@
             min-height: 100vh;
             margin: 0;
             text-align: center;
-            padding: 15px;
-            box-sizing: border-box;
+            padding: 16px;
+            overflow-x: hidden;
         }
 
         .container {
-            background-color: #161b22;
-            padding: 30px;
-            border-radius: 15px;
-            border: 1px solid #30363d;
-            box-shadow: 0 0 25px rgba(0, 255, 255, 0.12);
-            max-width: 95%;
-            width: 380px;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            padding: 32px 26px;
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 30px rgba(255, 42, 95, 0.15);
+            max-width: 100%;
+            width: 370px;
+            animation: fadeIn 0.6s ease;
         }
 
-        h2 {
+        /* حاوية الوجه الذكي المتحرك */
+        .ai-face-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        .ai-face {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid #38bdf8;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.35), inset 0 0 15px rgba(56, 189, 248, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .ai-face svg {
+            width: 72px;
+            height: 72px;
+        }
+
+        .ai-eye {
+            fill: #38bdf8;
+            transform-origin: center;
+            animation: aiBlink 4s infinite;
+            transition: fill 0.35s ease, transform 0.35s ease;
+        }
+
+        .ai-mouth {
+            fill: none;
+            stroke: #38bdf8;
+            stroke-width: 4;
+            stroke-linecap: round;
+            transition: stroke 0.35s ease, d 0.35s ease;
+        }
+
+        /* حالة النجاح (سعيد) */
+        .ai-face.happy {
+            border-color: #22c55e;
+            box-shadow: 0 0 28px rgba(34, 197, 94, 0.65), inset 0 0 18px rgba(34, 197, 94, 0.25);
+            animation: aiBounce 0.6s ease;
+        }
+
+        .ai-face.happy .ai-eye {
+            fill: #22c55e;
+            animation: none;
+        }
+
+        .ai-face.happy .ai-mouth {
+            stroke: #22c55e;
+        }
+
+        /* حالة الخطأ (حزين) */
+        .ai-face.sad {
+            border-color: #ef4444;
+            box-shadow: 0 0 28px rgba(239, 68, 68, 0.6), inset 0 0 18px rgba(239, 68, 68, 0.25);
+            animation: aiShake 0.45s ease;
+        }
+
+        .ai-face.sad .ai-eye {
+            fill: #ef4444;
+            animation: none;
+        }
+
+        .ai-face.sad .ai-mouth {
+            stroke: #ef4444;
+        }
+
+        @keyframes aiBlink {
+            0%, 46%, 50%, 100% {
+                transform: scaleY(1);
+            }
+            48% {
+                transform: scaleY(0.12);
+            }
+        }
+
+        @keyframes aiShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-7px); }
+            40% { transform: translateX(7px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+
+        @keyframes aiBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+
+        .container h2 {
             color: #ffffff;
-            margin-bottom: 20px;
+            margin: 0 0 8px 0;
             font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.68);
+            font-size: 13px;
+            margin: 0 0 20px 0;
         }
 
         input {
-            width: 90%;
-            padding: 12px;
-            margin: 10px 0;
-            border-radius: 8px;
-            border: 1px solid #38bdf8;
-            background-color: #0d1117;
-            color: white;
-            font-size: 16px;
+            width: 100%;
+            padding: 13px 16px;
+            margin: 8px 0;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.35);
+            color: #ffffff;
+            font-size: 15px;
             text-align: center;
             outline: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.45);
         }
 
         input:focus {
-            box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+            border-color: #ff4d6d;
+            background: rgba(0, 0, 0, 0.5);
+            box-shadow: 0 0 14px rgba(255, 77, 109, 0.35);
         }
 
         button {
-            background: linear-gradient(90deg, #ff2a5f, #ff9f1c, #2ec4b6, #3a86ff);
+            width: 100%;
+            background: linear-gradient(90deg, #ff2a5f, #ff6b6b, #8b5cf6);
+            background-size: 200% auto;
             color: #ffffff;
             border: none;
-            padding: 12px 30px;
+            padding: 13px 24px;
             font-size: 16px;
-            font-weight: bold;
-            border-radius: 8px;
+            font-weight: 700;
+            border-radius: 12px;
             cursor: pointer;
-            margin-top: 15px;
-            transition: transform 0.2s ease, opacity 0.2s ease;
+            margin-top: 16px;
+            box-shadow: 0 8px 22px rgba(255, 42, 95, 0.35);
+            transition: transform 0.2s ease, background-position 0.4s ease, box-shadow 0.2s ease;
         }
 
         button:hover {
-            transform: scale(1.03);
-            opacity: 0.95;
+            background-position: right center;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(139, 92, 246, 0.45);
+        }
+
+        button:active {
+            transform: scale(0.98);
         }
 
         #error-msg {
-            color: #ff4d4d;
-            margin-top: 15px;
-            font-weight: bold;
+            color: #ff6b6b;
+            margin: 14px 0 0 0;
+            font-size: 14px;
+            font-weight: 600;
             display: none;
         }
 
         #heart-wrapper {
             display: none;
             width: 100%;
-            overflow-x: auto;
+            max-width: 720px;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 22px;
+            padding: 26px 12px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.7s ease;
         }
 
         .success-title {
             font-size: 22px;
-            font-weight: bold;
-            margin-bottom: 20px;
-            letter-spacing: 0.5px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            letter-spacing: 0.6px;
+        }
+
+        .heart-scroll {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+            padding: 8px 0;
         }
 
         #heart-result {
+            font-family: 'Courier New', Courier, monospace;
             white-space: pre;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: bold;
-            line-height: 1.3;
+            line-height: 1.25;
             direction: ltr;
             display: inline-block;
             text-align: left;
+            margin: 0 auto;
+            transform-origin: center center;
+            animation: heartBeat 1.8s ease-in-out infinite;
         }
 
         .rgb-char {
@@ -124,141 +255,228 @@
 
         .custom-message {
             font-size: 18px;
-            font-weight: bold;
-            margin-top: 20px;
+            font-weight: 700;
+            margin: 20px 0 0 0;
             letter-spacing: 0.5px;
+            animation: gentleFloat 2.4s ease-in-out infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.045); }
+            50% { transform: scale(0.985); }
+            75% { transform: scale(1.03); }
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 12px; }
+            .container { padding: 26px 20px; }
+            #heart-wrapper { padding: 20px 6px; }
+            .success-title { font-size: 19px; margin-bottom: 14px; }
+            #heart-result { font-size: 6.8px !important; line-height: 1.2 !important; }
+            .custom-message { font-size: 16px; }
+        }
+
+        @media (max-width: 370px) {
+            #heart-result { font-size: 5.8px !important; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 <body>
 
     <div class="container" id="login-box">
+        <!-- الوجه الذكي المتحرك -->
+        <div class="ai-face-wrapper">
+            <div class="ai-face" id="ai-face">
+                <svg viewBox="0 0 100 100">
+                    <!-- العين اليسرى -->
+                    <rect class="ai-eye" x="24" y="30" width="16" height="16" rx="6"></rect>
+                    <!-- العين اليمنى -->
+                    <rect class="ai-eye" x="60" y="30" width="16" height="16" rx="6"></rect>
+                    <!-- الفم -->
+                    <path class="ai-mouth" id="ai-mouth" d="M 32 64 Q 50 64 68 64"></path>
+                </svg>
+            </div>
+        </div>
+
         <h2>Giriş için isimleri yaz</h2>
-        <input type="text" id="myName" placeholder="Adını gir">
-        <input type="text" id="lovedName" placeholder="Sevdiğin kişinin adını gir">
-        <br>
-        <button onclick="checkNames()">Giriş</button>
+        <p class="subtitle">Sürprizi görmek için bilgileri doldur</p>
+        <input type="text" id="myName" placeholder="Adını gir" autocomplete="off">
+        <input type="text" id="lovedName" placeholder="Sevdiğin kişinin adını gir" autocomplete="off">
+        <button id="login-btn" type="button">Giriş</button>
         <p id="error-msg">⚠️ Doğru ismi gir!</p>
     </div>
 
     <div id="heart-wrapper">
         <div class="success-title" id="success-title">✨ Doğrulama başarılı ✨</div>
-        <div id="heart-result"></div>
+        <div class="heart-scroll">
+            <div id="heart-result"></div>
+        </div>
         <p class="custom-message" id="custom-message">Göryornmu acaba :(</p>
     </div>
 
     <script>
-        let rgbTimer = null;
+        (function () {
+            let rgbTimer = null;
+            const correctMyName = "ecrin";
+            const correctLovedName = "muhammed";
 
-        function checkNames() {
-            // --- Doğru isimleri ve mesajı buradan değiştir ---
-            const correctMyName = "ecrin";       // الاسم الأول (هو الذي سيُرسم به القلب)
-            const correctLovedName = "muhammed";        // الاسم الثاني
-            // ------------------------------------------------
-
-            const inputMyName = document.getElementById("myName").value.trim().toLowerCase();
-            const inputLovedName = document.getElementById("lovedName").value.trim().toLowerCase();
+            const myNameInput = document.getElementById("myName");
+            const lovedNameInput = document.getElementById("lovedName");
+            const loginBtn = document.getElementById("login-btn");
             const errorMsg = document.getElementById("error-msg");
             const loginBox = document.getElementById("login-box");
             const heartWrapper = document.getElementById("heart-wrapper");
+            const aiFace = document.getElementById("ai-face");
+            const aiMouth = document.getElementById("ai-mouth");
 
-            if (inputMyName === correctMyName.toLowerCase() && inputLovedName === correctLovedName.toLowerCase()) {
-                loginBox.style.display = "none";
-                errorMsg.style.display = "none";
-                heartWrapper.style.display = "block";
+            function setFaceState(state) {
+                aiFace.classList.remove("happy", "sad");
+                void aiFace.offsetWidth; // لإعادة تشغيل الحركة عند تكرار الخطأ
 
-                drawHeart(correctMyName);
-                startGamingRgb();
-            } else {
-                errorMsg.style.display = "block";
-            }
-        }
-
-        function drawHeart(name) {
-            const word = name + " ";
-            const container = document.getElementById("heart-result");
-            container.innerHTML = "";
-
-            for (let y = 1.4; y > -1.3; y -= 0.12) {
-                let rowMask = [];
-                for (let x = -1.5; x < 1.5; x += 0.045) {
-                    let a = x * x + y * y - 1;
-                    rowMask.push(a * a * a - x * x * y * y * y <= 0.0);
+                if (state === "happy") {
+                    aiFace.classList.add("happy");
+                    aiMouth.setAttribute("d", "M 28 58 Q 50 82 72 58"); // ابتسامة
+                } else if (state === "sad") {
+                    aiFace.classList.add("sad");
+                    aiMouth.setAttribute("d", "M 30 72 Q 50 52 70 72"); // حزن
+                } else {
+                    aiMouth.setAttribute("d", "M 32 64 Q 50 64 68 64"); // عادي
                 }
+            }
 
-                let lineChars = new Array(rowMask.length).fill(" ");
-                let i = 0;
-                while (i < rowMask.length) {
-                    if (rowMask[i]) {
-                        let start = i;
-                        while (i < rowMask.length && rowMask[i]) {
+            function checkNames() {
+                const inputMyName = myNameInput.value.trim().toLowerCase();
+                const inputLovedName = lovedNameInput.value.trim().toLowerCase();
+
+                if (inputMyName === correctMyName && inputLovedName === correctLovedName) {
+                    errorMsg.style.display = "none";
+                    setFaceState("happy");
+
+                    // انتظار لحظة قصيرة لتظهر الابتسامة ثم فتح صفحة القلب
+                    setTimeout(() => {
+                        loginBox.style.display = "none";
+                        heartWrapper.style.display = "block";
+                        drawHeart(correctMyName);
+                        startGamingRgb();
+                    }, 900);
+                } else {
+                    errorMsg.style.display = "block";
+                    setFaceState("sad");
+                }
+            }
+
+            loginBtn.addEventListener("click", checkNames);
+
+            [myNameInput, lovedNameInput].forEach((input) => {
+                input.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter") {
+                        checkNames();
+                    }
+                });
+                input.addEventListener("input", () => {
+                    if (aiFace.classList.contains("sad")) {
+                        setFaceState("idle");
+                    }
+                });
+            });
+
+            function drawHeart(name) {
+                const word = name + " ";
+                const container = document.getElementById("heart-result");
+                container.innerHTML = "";
+
+                for (let y = 1.4; y > -1.3; y -= 0.12) {
+                    let rowMask = [];
+                    for (let x = -1.5; x < 1.5; x += 0.045) {
+                        let a = x * x + y * y - 1;
+                        rowMask.push(a * a * a - x * x * y * y * y <= 0.0);
+                    }
+
+                    let lineChars = new Array(rowMask.length).fill(" ");
+                    let i = 0;
+                    while (i < rowMask.length) {
+                        if (rowMask[i]) {
+                            let start = i;
+                            while (i < rowMask.length && rowMask[i]) {
+                                i++;
+                            }
+                            let segLen = i - start;
+                            let count = Math.floor((segLen + 1) / word.length);
+
+                            if (count > 0) {
+                                let fillText = (name + " ").repeat(count).trim();
+                                let padLeft = Math.floor((segLen - fillText.length) / 2);
+                                for (let k = 0; k < fillText.length; k++) {
+                                    lineChars[start + padLeft + k] = fillText[k];
+                                }
+                            } else if (segLen >= name.length) {
+                                let padLeft = Math.floor((segLen - name.length) / 2);
+                                for (let k = 0; k < name.length; k++) {
+                                    lineChars[start + padLeft + k] = name[k];
+                                }
+                            }
+                        } else {
                             i++;
                         }
-                        let segLen = i - start;
-                        let count = Math.floor((segLen + 1) / word.length);
+                    }
 
-                        if (count > 0) {
-                            let fillText = (name + " ").repeat(count).trim();
-                            let padLeft = Math.floor((segLen - fillText.length) / 2);
-                            for (let k = 0; k < fillText.length; k++) {
-                                lineChars[start + padLeft + k] = fillText[k];
-                            }
-                        } else if (segLen >= name.length) {
-                            let padLeft = Math.floor((segLen - name.length) / 2);
-                            for (let k = 0; k < name.length; k++) {
-                                lineChars[start + padLeft + k] = name[k];
-                            }
+                    for (let col = 0; col < lineChars.length; col++) {
+                        const ch = lineChars[col];
+                        if (ch !== " ") {
+                            const span = document.createElement("span");
+                            span.className = "rgb-char";
+                            span.dataset.col = col;
+                            span.textContent = ch;
+                            container.appendChild(span);
+                        } else {
+                            container.appendChild(document.createTextNode(" "));
                         }
-                    } else {
-                        i++;
                     }
+                    container.appendChild(document.createTextNode("\n"));
                 }
-
-                for (let col = 0; col < lineChars.length; col++) {
-                    const ch = lineChars[col];
-                    if (ch !== " ") {
-                        const span = document.createElement("span");
-                        span.className = "rgb-char";
-                        span.dataset.col = col;
-                        span.textContent = ch;
-                        container.appendChild(span);
-                    } else {
-                        container.appendChild(document.createTextNode(" "));
-                    }
-                }
-                container.appendChild(document.createTextNode("\n"));
             }
-        }
 
-        function startGamingRgb() {
-            if (rgbTimer) clearInterval(rgbTimer);
+            function startGamingRgb() {
+                if (rgbTimer) clearInterval(rgbTimer);
 
-            let phase = 0;
-            const chars = document.querySelectorAll(".rgb-char");
-            const titleEl = document.getElementById("success-title");
-            const msgEl = document.getElementById("custom-message");
+                let phase = 0;
+                const chars = document.querySelectorAll(".rgb-char");
+                const titleEl = document.getElementById("success-title");
+                const msgEl = document.getElementById("custom-message");
 
-            rgbTimer = setInterval(() => {
-                phase = (phase + 6) % 360;
+                rgbTimer = setInterval(() => {
+                    phase = (phase + 6) % 360;
 
-                if (titleEl) {
-                    titleEl.style.color = `hsl(${phase}, 100%, 65%)`;
-                    titleEl.style.textShadow = `0 0 10px hsla(${phase}, 100%, 60%, 0.5)`;
-                }
+                    if (titleEl) {
+                        titleEl.style.color = `hsl(${phase}, 100%, 65%)`;
+                        titleEl.style.textShadow = `0 0 12px hsla(${phase}, 100%, 60%, 0.55)`;
+                    }
 
-                if (msgEl) {
-                    msgEl.style.color = `hsl(${(phase + 180) % 360}, 100%, 70%)`;
-                    msgEl.style.textShadow = `0 0 8px hsla(${(phase + 180) % 360}, 100%, 60%, 0.45)`;
-                }
+                    if (msgEl) {
+                        msgEl.style.color = `hsl(${(phase + 180) % 360}, 100%, 72%)`;
+                        msgEl.style.textShadow = `0 0 10px hsla(${(phase + 180) % 360}, 100%, 60%, 0.5)`;
+                    }
 
-                chars.forEach((span) => {
-                    const col = Number(span.dataset.col || 0);
-                    const hue = (phase + col * 5) % 360;
-                    span.style.color = `hsl(${hue}, 100%, 62%)`;
-                    span.style.textShadow = `0 0 7px hsla(${hue}, 100%, 60%, 0.45)`;
-                });
-            }, 60);
-        }
+                    chars.forEach((span) => {
+                        const col = Number(span.dataset.col || 0);
+                        const hue = (phase + col * 5) % 360;
+                        span.style.color = `hsl(${hue}, 100%, 65%)`;
+                        span.style.textShadow = `0 0 8px hsla(${hue}, 100%, 60%, 0.5)`;
+                    });
+                }, 60);
+            }
+        })();
     </script>
 
 </body>
